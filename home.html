@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Celebration of You</title>
+    <link rel="stylesheet" href="Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="pink-luxury-theme">
+
+    <div class="ambient-glow"></div>
+
+    <nav class="navbar">
+        <div class="logo-section">
+            <a href="home.html" class="logo-link">
+                <span class="logo-initials" >Birthday</span>
+                <span class="logo-full">Wishes</span>
+            </a>
+        </div>
+        <button class="theme-switch" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <main class="content-wrapper">
+        <header class="hero">
+            <div class="reveal-text">
+                <div class="profile-container">
+                    <img src="Nature.jpeg" alt="Nishaa" class="birthday-pic">
+                </div>
+                
+                <p class="date-stamp">April 29, 2026</p>
+                <h1 class="main-title">
+                    Happy Birthday, <span class="name-accent">Mine <i class="fas fa-heart pink-heart-icon"></i></span>
+                </h1>
+                <div class="divider"></div>
+                <p class="subtitle">Celebrating a beautiful birthday — a day filled with love, light, and a little extra magic.</p>
+            </div>
+        </header>
+
+        <section class="memory-grid">
+            <div class="glass-card" onclick="location.href='moments.html'">
+                <div class="card-icon"><i class="fas fa-heart"></i></div>
+                <h3>Our Moments</h3>
+                <p>A collection of the times that defined us.</p>
+            </div>
+
+            <div class="glass-card" onclick="location.href='gallery.html'">
+                <div class="card-icon"><i class="fas fa-magic"></i></div>
+                <h3>The Gallery</h3>
+                <p>Capturing your beautiful smile through the years.</p>
+            </div>
+
+            <div class="glass-card" onclick="location.href='letter.html'">
+                <div class="card-icon"><i class="fas fa-gift"></i></div>
+                <h3>Surprise</h3>
+                <p>A few words from the bottom of my heart.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="minimal-footer">
+        <p>© Created by Y6 | All Rights Reserved by Mine ❤️</p>
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById("theme-toggle");
+        const icon = toggleBtn.querySelector('i');
+
+        // Theme initialization
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+            if(icon) icon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        toggleBtn.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+            icon.classList.replace(isDark ? 'fa-moon' : 'fa-sun', isDark ? 'fa-sun' : 'fa-moon');
+        });
+    </script>
+</body>
+</html>

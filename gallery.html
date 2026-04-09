@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Captured Moments</title>
+    <link rel="stylesheet" href="Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        /* Specific Gallery Styling */
+        .gallery-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 5%;
+        }
+
+        .back-nav {
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--primary-pink);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        /* Polaroid Grid System */
+        .photo-stream {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+            padding-bottom: 50px;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 15px 15px 50px 15px;
+            box-shadow: 0 15px 30px rgba(255, 133, 162, 0.1);
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Alternating tilt for "Scattered" look */
+        .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid:nth-child(3n) { transform: rotate(-1deg); }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 25px 50px rgba(255, 133, 162, 0.2);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid #f0f0f0;
+        }
+
+        .caption {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-top: 15px;
+            color: #555;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Dark Mode adjustments for Gallery */
+        body.dark-mode .polaroid {
+            background: #2a1b1e;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        body.dark-mode .caption { color: #fce7eb; }
+    </style>
+</head>
+
+<body class="pink-luxury-theme">
+
+    <div class="ambient-glow"></div>
+
+    <nav class="navbar">
+        <div class="logo-section">
+            <a href="home.html" class="back-btn" style="text-decoration: none;">
+            <span class="logo-initials">Birthday</span>
+            </a>
+            <span class="logo-full">Wishes</span>
+        </div>
+        <button class="theme-switch" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <div class="gallery-container">
+        
+        <nav class="back-nav">
+            <a href="home.html" class="back-link">
+                <i class="fas fa-chevron-left"></i> Back to Y6
+            </a>
+        </nav>
+
+        <header style="text-align: center; margin-bottom: 60px;">
+            <p class="date-stamp">Captured in Time</p>
+            <h1 class="main-title">The <span class="name-accent">Gallery</span></h1>
+            <div class="divider"></div>
+        </header>
+
+        <div class="photo-stream">
+            
+            <div class="polaroid">
+                <img src="Nature.jpeg" alt="Memory 1">
+                <p class="caption">That radiant smile...</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="Nature.jpeg" alt="Memory 2">
+                <p class="caption">The Best view</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="Nature.jpeg" alt="Memory 3">
+                <p class="caption">Pure Happiness</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="Nature.jpeg" alt="Memory 4">
+                <p class="caption">Just You & Me</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="Nature.jpeg" alt="Memory 5">
+                <p class="caption">waiting for my hands</p>
+            </div>
+
+            <div class="polaroid">
+                <img src="Nature.jpeg" alt="Memory 6">
+                <p class="caption">favorite place</p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="minimal-footer">
+        <p>© Created by Y6 | All Rights Reserved by Mine ❤️ </p>
+    </footer>
+
+    <script>
+    const toggleBtn = document.getElementById("theme-toggle");
+    const icon = toggleBtn.querySelector('i');
+
+    // 1. Check for saved theme on page load
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        if(icon) {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+    }
+
+    // 2. Toggle logic
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        
+        if (document.body.classList.contains("dark-mode")) {
+            localStorage.setItem("theme", "dark"); // Save choice
+            if(icon) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        } else {
+            localStorage.setItem("theme", "light"); // Save choice
+            if(icon) {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+    });
+</script>
+</body>
+</html>

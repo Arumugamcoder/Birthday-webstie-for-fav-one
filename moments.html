@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Moments | Precious Memories</title>
+    <link rel="stylesheet" href="Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        .content-body {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 133, 162, 0.1);
+        }
+        .back-btn {
+            text-decoration: none;
+            color: var(--primary-pink);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { transform: translateX(-5px); }
+        
+        .moment-item {
+            border-left: 3px solid var(--primary-pink);
+            padding-left: 20px;
+            margin-bottom: 40px;
+        }
+        .moment-date {
+            color: var(--primary-pink);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body class="pink-luxury-theme">
+
+    <div class="ambient-glow"></div>
+
+    <nav class="navbar">
+        <div class="logo-section">
+            <a href="home.html" class="back-btn" style="text-decoration: none;">
+            <span class="logo-initials">Birthday</span>
+            </a>
+            <span class="logo-full">Wishes</span>
+        </div>
+        <button class="theme-switch" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <main class="content-wrapper" style="padding-top: 40px;">
+        <div class="content-body">
+            <a href="home.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to  Y6</a>
+            
+            <h1 class="main-title" style="text-align: left; font-size: 2.5rem;">Our <span class="name-accent">Moments</span></h1>
+            
+            <div class="moment-item">
+                <p class="moment-date">April 29, 2026</p>
+                <h3>The Day We talk</h3>
+                <br>
+                <p>A simple “hello” — soft as a first breeze,
+the moment our words found each other.
+It was the first time I spoke to you,
+the first time time itself slowed down.
+
+We sat there, sharing seconds that felt like forever,
+your presence weaving silence into something beautiful.
+I still remember what you wore —
+but more than that, I remember how you made the world feel different.</p>
+            </div>
+
+            <div class="moment-item">
+                <p class="moment-date">April 29 , 2026</p>
+                <h3>Our First phone call</h3>
+                <br>
+                <p>Our first phone call.
+Your voice, a quiet melody through the line,
+turning ordinary seconds into something sacred.
+
+No skies to watch, no hands to hold —
+yet somehow, it felt like the world paused just for us.
+In that moment, between your words and my silence,
+I knew… I wanted to hear you in every tomorrow.</p>
+            </div>
+            
+            </div>
+    </main>
+
+    
+
+    <footer class="minimal-footer">
+        <p>© Created by Y6 | All Rights Reserved by Mine ❤️ </p>
+    </footer>
+
+    <script>
+    const toggleBtn = document.getElementById("theme-toggle");
+    const icon = toggleBtn.querySelector('i');
+
+    // 1. Check for saved theme on page load
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        if(icon) {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+    }
+
+    // 2. Toggle logic
+    toggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        
+        if (document.body.classList.contains("dark-mode")) {
+            localStorage.setItem("theme", "dark"); // Save choice
+            if(icon) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        } else {
+            localStorage.setItem("theme", "light"); // Save choice
+            if(icon) {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
